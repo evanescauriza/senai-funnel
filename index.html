@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The OVINT Field Report 2026 | SENAI</title>
+  <meta name="description" content="How governments are using Online Video Intelligence in real-time operations. A free briefing from SENAI, the team that created the OVINT discipline.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ===== RESET ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #09090b;
+      color: #f1f5f9;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== TYPOGRAPHY ===== */
+    h1, h2, h3, h4, h5 {
+      font-family: 'Space Grotesk', sans-serif;
+      line-height: 1.15;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    /* ===== LAYOUT ===== */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+    .container--narrow {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* ===== NAV ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 16px 28px;
+      background: rgba(9,9,11,0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #fff;
+      text-decoration: none;
+    }
+    .nav-logo span { color: #00c2d4; }
+    .nav-cta {
+      background: #00c2d4;
+      color: #09090b;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 9px 18px;
+      border-radius: 3px;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .nav-cta:hover { opacity: 0.82; }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 130px 0 90px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 55% at 50% -5%, rgba(0,194,212,0.1) 0%, transparent 65%),
+        radial-gradient(ellipse 40% 40% at 85% 60%, rgba(0,194,212,0.04) 0%, transparent 60%);
+    }
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: linear-gradient(180deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.8) 25%, rgba(0,0,0,0.8) 75%, transparent 100%);
+      -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.8) 25%, rgba(0,0,0,0.8) 75%, transparent 100%);
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 440px;
+      gap: 64px;
+      align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: rgba(0,194,212,0.1);
+      border: 1px solid rgba(0,194,212,0.28);
+      color: #00c2d4;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 6px 13px;
+      border-radius: 2px;
+      margin-bottom: 28px;
+    }
+    .hero-badge-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #00c2d4;
+      flex-shrink: 0;
+      animation: blink 2s ease-in-out infinite;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+    .hero h1 {
+      font-size: clamp(34px, 4.2vw, 56px);
+      color: #fff;
+      margin-bottom: 22px;
+      line-height: 1.1;
+    }
+    .hero h1 em {
+      color: #00c2d4;
+      font-style: normal;
+    }
+    .hero-sub {
+      font-size: 17px;
+      color: #94a3b8;
+      margin-bottom: 36px;
+      line-height: 1.75;
+      max-width: 540px;
+    }
+    .hero-pain {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .hero-pain-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 14.5px;
+      color: #cbd5e1;
+      line-height: 1.55;
+    }
+    .pain-marker {
+      color: #00c2d4;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      flex-shrink: 0;
+      margin-top: 3px;
+      letter-spacing: 0.04em;
+    }
+
+    /* ===== FORM CARD ===== */
+    .form-card {
+      background: #0f1117;
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 8px;
+      padding: 36px 32px;
+      position: relative;
+    }
+    .form-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #00c2d4 0%, rgba(0,194,212,0.15) 100%);
+      border-radius: 8px 8px 0 0;
+    }
+    .form-eyebrow {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #00c2d4;
+      margin-bottom: 8px;
+    }
+    .form-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 6px;
+      line-height: 1.25;
+    }
+    .form-sub {
+      font-size: 13px;
+      color: #64748b;
+      margin-bottom: 22px;
+      line-height: 1.55;
+    }
+    .report-thumb {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: #141920;
+      border: 1px solid rgba(255,255,255,0.055);
+      border-radius: 6px;
+      padding: 14px;
+      margin-bottom: 22px;
+    }
+    .report-cover {
+      width: 42px;
+      height: 54px;
+      background: linear-gradient(145deg, #00c2d4 0%, #007a87 100%);
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: rgba(9,9,11,0.85);
+      text-align: center;
+      line-height: 1.3;
+      padding: 5px 3px;
+    }
+    .report-thumb-info h5 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin-bottom: 4px;
+      line-height: 1.3;
+    }
+    .report-thumb-info p {
+      font-size: 12px;
+      color: #475569;
+      line-height: 1.45;
+    }
+    .form-field {
+      margin-bottom: 10px;
+    }
+    .form-input {
+      width: 100%;
+      background: #09090b;
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 4px;
+      padding: 11px 14px;
+      color: #f1f5f9;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.18s;
+      -webkit-appearance: none;
+    }
+    .form-input:focus { border-color: #00c2d4; }
+    .form-input::placeholder { color: #3f4d5e; }
+    .form-btn {
+      width: 100%;
+      background: #00c2d4;
+      color: #09090b;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 13px 24px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-top: 6px;
+      transition: opacity 0.18s, transform 0.1s;
+    }
+    .form-btn:hover { opacity: 0.88; transform: translateY(-1px); }
+    .form-btn:active { transform: translateY(0); }
+    .form-disclaimer {
+      font-size: 11px;
+      color: #334155;
+      margin-top: 12px;
+      line-height: 1.55;
+      text-align: center;
+    }
+
+    /* ===== CRED BAR ===== */
+    .cred-bar {
+      background: #080a0d;
+      border-top: 1px solid rgba(255,255,255,0.055);
+      border-bottom: 1px solid rgba(255,255,255,0.055);
+      padding: 26px 0;
+    }
+    .cred-inner {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .cred-label {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #334155;
+      white-space: nowrap;
+    }
+    .cred-sep {
+      width: 1px;
+      height: 20px;
+      background: rgba(255,255,255,0.07);
+      flex-shrink: 0;
+    }
+    .cred-logos {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .cred-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      color: #3f4d5e;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    /* ===== SECTIONS ===== */
+    section { padding: 96px 0; }
+    .section-alt { background: #080a0d; }
+    .eyebrow {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #00c2d4;
+      margin-bottom: 14px;
+    }
+    .section-heading {
+      font-size: clamp(26px, 3.2vw, 42px);
+      color: #fff;
+      margin-bottom: 18px;
+    }
+    .section-body {
+      font-size: 16.5px;
+      color: #94a3b8;
+      line-height: 1.78;
+    }
+
+    /* ===== PROBLEM ===== */
+    .problem-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: start;
+      margin-top: 56px;
+    }
+    .problem-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .problem-card {
+      background: #0d1018;
+      border: 1px solid rgba(255,255,255,0.055);
+      border-left: 3px solid #00c2d4;
+      border-radius: 0 6px 6px 0;
+      padding: 18px 22px;
+    }
+    .problem-card h4 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin-bottom: 5px;
+    }
+    .problem-card p {
+      font-size: 13.5px;
+      color: #64748b;
+      line-height: 1.62;
+    }
+    .stat-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .stat-row {
+      padding: 28px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.055);
+    }
+    .stat-row:first-child { padding-top: 0; }
+    .stat-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .stat-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 54px;
+      font-weight: 700;
+      color: #00c2d4;
+      line-height: 1;
+      margin-bottom: 8px;
+      letter-spacing: -0.03em;
+    }
+    .stat-text {
+      font-size: 14px;
+      color: #94a3b8;
+      line-height: 1.55;
+    }
+
+    /* ===== SOLUTION ===== */
+    .solution-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 52px;
+    }
+    .sol-card {
+      background: #0d1018;
+      border: 1px solid rgba(255,255,255,0.055);
+      border-radius: 7px;
+      padding: 26px 22px;
+      transition: border-color 0.2s;
+    }
+    .sol-card:hover { border-color: rgba(0,194,212,0.25); }
+    .sol-icon {
+      font-size: 22px;
+      margin-bottom: 14px;
+      display: block;
+    }
+    .sol-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin-bottom: 9px;
+    }
+    .sol-card p {
+      font-size: 13.5px;
+      color: #64748b;
+      line-height: 1.65;
+    }
+
+    /* ===== DEPLOYMENTS ===== */
+    .deploy-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 48px;
+    }
+    .deploy-card {
+      background: #0d1018;
+      border: 1px solid rgba(255,255,255,0.055);
+      border-radius: 7px;
+      padding: 30px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    .deploy-card::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #00c2d4 0%, transparent 70%);
+    }
+    .deploy-tag {
+      display: inline-block;
+      background: rgba(0,194,212,0.09);
+      border: 1px solid rgba(0,194,212,0.18);
+      color: #00c2d4;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 2px;
+      margin-bottom: 14px;
+    }
+    .deploy-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 11px;
+      line-height: 1.3;
+    }
+    .deploy-card p {
+      font-size: 13.5px;
+      color: #64748b;
+      line-height: 1.7;
+    }
+    .deploy-outcome {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255,255,255,0.055);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      color: #00c2d4;
+      line-height: 1.55;
+    }
+
+    /* ===== QUOTES ===== */
+    .quotes-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 48px;
+    }
+    .quote-card {
+      background: #0d1018;
+      border: 1px solid rgba(255,255,255,0.055);
+      border-radius: 7px;
+      padding: 30px 28px;
+    }
+    .q-mark {
+      font-family: Georgia, serif;
+      font-size: 52px;
+      color: #00c2d4;
+      line-height: 0.6;
+      margin-bottom: 18px;
+      opacity: 0.35;
+    }
+    .q-text {
+      font-size: 15px;
+      color: #cbd5e1;
+      line-height: 1.73;
+      font-style: italic;
+      margin-bottom: 22px;
+    }
+    .q-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .q-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(0,194,212,0.12);
+      border: 1px solid rgba(0,194,212,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: #00c2d4;
+      flex-shrink: 0;
+    }
+    .q-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+    .q-title {
+      font-size: 12px;
+      color: #475569;
+      margin-top: 2px;
+    }
+
+    /* ===== REPORT SECTION ===== */
+    .report-layout {
+      display: grid;
+      grid-template-columns: 1fr 440px;
+      gap: 64px;
+      align-items: start;
+      margin-top: 52px;
+    }
+    .report-items {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .report-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      background: #0d1018;
+      border: 1px solid rgba(255,255,255,0.055);
+      border-radius: 6px;
+      padding: 18px 20px;
+    }
+    .r-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      color: #00c2d4;
+      letter-spacing: 0.1em;
+      flex-shrink: 0;
+      padding-top: 3px;
+      min-width: 22px;
+    }
+    .r-content h4 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin-bottom: 4px;
+    }
+    .r-content p {
+      font-size: 13px;
+      color: #64748b;
+      line-height: 1.55;
+    }
+    .report-form-sticky {
+      position: sticky;
+      top: 88px;
+    }
+
+    /* ===== AUTHORITY ===== */
+    .authority-layout {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 64px;
+      align-items: start;
+      margin-top: 52px;
+    }
+    .auth-image-wrap {
+      border-radius: 7px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.055);
+      background: #0d1018;
+    }
+    .auth-image-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+    .auth-name-block {
+      margin-top: 14px;
+      padding: 16px 18px;
+      background: #0d1018;
+      border: 1px solid rgba(255,255,255,0.055);
+      border-radius: 6px;
+    }
+    .auth-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 3px;
+    }
+    .auth-role {
+      font-size: 13px;
+      color: #475569;
+      margin-bottom: 10px;
+    }
+    .auth-bio {
+      font-size: 13px;
+      color: #94a3b8;
+      line-height: 1.62;
+    }
+    .cred-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .cred-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 22px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.055);
+    }
+    .cred-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .cred-icon {
+      width: 36px;
+      height: 36px;
+      background: rgba(0,194,212,0.09);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+    .cred-row h4 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin-bottom: 5px;
+    }
+    .cred-row p {
+      font-size: 13.5px;
+      color: #64748b;
+      line-height: 1.6;
+    }
+
+    /* ===== FINAL CTA ===== */
+    .final-cta {
+      background: #080a0d;
+      text-align: center;
+      padding: 112px 0;
+      border-top: 1px solid rgba(255,255,255,0.055);
+    }
+    .final-cta h2 {
+      font-size: clamp(30px, 3.8vw, 50px);
+      color: #fff;
+      margin-bottom: 18px;
+    }
+    .final-cta .lead {
+      font-size: 17px;
+      color: #64748b;
+      margin-bottom: 40px;
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.72;
+    }
+    .cta-row {
+      display: flex;
+      gap: 10px;
+      max-width: 460px;
+      margin: 0 auto 14px;
+    }
+    .cta-input {
+      flex: 1;
+      background: #0d1018;
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 4px;
+      padding: 13px 16px;
+      color: #f1f5f9;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      outline: none;
+      -webkit-appearance: none;
+    }
+    .cta-input:focus { border-color: #00c2d4; }
+    .cta-input::placeholder { color: #3f4d5e; }
+    .cta-submit {
+      background: #00c2d4;
+      color: #09090b;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 13px 20px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: opacity 0.18s;
+    }
+    .cta-submit:hover { opacity: 0.85; }
+    .cta-note { font-size: 12px; color: #2d3748; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #060608;
+      border-top: 1px solid rgba(255,255,255,0.04);
+      padding: 28px 0;
+      text-align: center;
+    }
+    footer p { font-size: 12.5px; color: #2d3748; }
+    footer a { color: #3f4d5e; text-decoration: none; }
+    footer a:hover { color: #64748b; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 960px) {
+      .hero-inner,
+      .problem-layout,
+      .report-layout,
+      .authority-layout { grid-template-columns: 1fr; }
+      .solution-grid { grid-template-columns: 1fr 1fr; }
+      .deploy-grid,
+      .quotes-grid { grid-template-columns: 1fr; }
+      .report-form-sticky { position: static; }
+      .form-card { max-width: 520px; }
+      .cta-row { flex-direction: column; }
+    }
+    @media (max-width: 600px) {
+      section { padding: 64px 0; }
+      nav { padding: 13px 16px; }
+      .container, .container--narrow { padding: 0 16px; }
+      .solution-grid { grid-template-columns: 1fr; }
+      .stat-num { font-size: 44px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">SEN<span>AI</span></a>
+  <a href="#get-report" class="nav-cta">Get the Field Report</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="container">
+    <div class="hero-inner">
+
+      <div>
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          OVINT Field Report 2026 &nbsp;//&nbsp; Now Available
+        </div>
+        <h1>The Signal Was There.<br><em>Before Anyone Was Watching.</em></h1>
+        <p class="hero-sub">Every major security event in the last decade broke on video first. Before the wire services. Before the briefings. Before your analysts had context. The teams who saw it coming were watching a different feed.</p>
+        <div class="hero-pain">
+          <div class="hero-pain-item">
+            <span class="pain-marker">//</span>
+            OSINT frameworks were designed for text. Video was never the primary source.
+          </div>
+          <div class="hero-pain-item">
+            <span class="pain-marker">//</span>
+            By the time a threat surfaces in official reporting, the narrative is already hardened.
+          </div>
+          <div class="hero-pain-item">
+            <span class="pain-marker">//</span>
+            17% of videos on major platforms are now AI-generated and deliberately weaponized.
+          </div>
+          <div class="hero-pain-item">
+            <span class="pain-marker">//</span>
+            Most agencies have no structured methodology for video intelligence at scale.
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card" id="get-report">
+        <div class="form-eyebrow">Intelligence Briefing // Free Download</div>
+        <div class="form-title">The OVINT Field Report 2026</div>
+        <div class="form-sub">How governments are using online video intelligence in real-time operations. 10 to 15 pages. Operational frameworks. Anonymized case studies.</div>
+        <div class="report-thumb">
+          <div class="report-cover">OVINT<br>FIELD<br>REPORT<br>2026</div>
+          <div class="report-thumb-info">
+            <h5>The OVINT Field Report 2026</h5>
+            <p>The definitive guide to the intelligence discipline SENAI created. PDF. Immediate delivery to your inbox.</p>
+          </div>
+        </div>
+        <form onsubmit="return false;">
+          <div class="form-field">
+            <input type="text" class="form-input" placeholder="First and Last Name" autocomplete="name">
+          </div>
+          <div class="form-field">
+            <input type="email" class="form-input" placeholder="Work Email Address" autocomplete="email">
+          </div>
+          <div class="form-field">
+            <input type="text" class="form-input" placeholder="Organization / Agency" autocomplete="organization">
+          </div>
+          <div class="form-field">
+            <input type="text" class="form-input" placeholder="Your Role / Title">
+          </div>
+          <button type="submit" class="form-btn">Send Me the Field Report</button>
+          <p class="form-disclaimer">By submitting your information, you agree to receive communications from SENAI. We respect your privacy and will never share your data with third parties.</p>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CREDIBILITY BAR -->
+<div class="cred-bar">
+  <div class="container">
+    <div class="cred-inner">
+      <span class="cred-label">Coverage in</span>
+      <div class="cred-sep"></div>
+      <div class="cred-logos">
+        <span class="cred-logo">The Jerusalem Post</span>
+        <span class="cred-logo">Calcalist</span>
+        <span class="cred-logo">PRNewswire</span>
+        <span class="cred-logo">The AI Journal</span>
+        <span class="cred-logo">Unite.AI</span>
+        <span class="cred-logo">intelligence360</span>
+        <span class="cred-logo">Resilience Media</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section class="section-alt">
+  <div class="container">
+    <div class="eyebrow">The Intelligence Gap</div>
+    <h2 class="section-heading">The Signal Is There.<br>Most Agencies Are Missing It.</h2>
+    <div class="problem-layout">
+      <div class="problem-cards">
+        <div class="problem-card">
+          <h4>OSINT Was Built for Text</h4>
+          <p>Traditional open-source intelligence frameworks were designed around written media, social posts, and document analysis. Video was always treated as secondary. That assumption is now a liability.</p>
+        </div>
+        <div class="problem-card">
+          <h4>Events Break on Video First</h4>
+          <p>Troop movements, civil unrest, infrastructure damage, coordinated influence operations. These surface on video platforms hours or days before official reporting. The window to act is open and closing fast.</p>
+        </div>
+        <div class="problem-card">
+          <h4>Volume Makes Manual Review Impossible</h4>
+          <p>Thousands of videos are posted every minute across dozens of platforms. No analyst team can keep pace without automation. Without structure, critical signals become noise.</p>
+        </div>
+        <div class="problem-card">
+          <h4>AI-Generated Video Is Already a Weapon</h4>
+          <p>Synthetic video, deepfakes, and coordinated inauthentic behavior are being deployed at scale by state and non-state actors. Distinguishing real from manufactured is no longer a future problem.</p>
+        </div>
+      </div>
+      <div class="stat-stack">
+        <div class="stat-row">
+          <div class="stat-num">17%</div>
+          <div class="stat-text">of videos posted to major social platforms are now AI-generated, according to SENAI internal data from live operational deployments.</div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-num">40%</div>
+          <div class="stat-text">projected share of AI-generated social video by 2028, as the cost of synthetic media approaches zero and production tools become widely accessible.</div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-num">3+</div>
+          <div class="stat-text">continents where SENAI has conducted live operational deployments with government agencies, prior to its public launch in 2026.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section>
+  <div class="container">
+    <div class="eyebrow">The OVINT Platform</div>
+    <h2 class="section-heading">Online Video Intelligence.<br>A New Discipline. A Real Capability.</h2>
+    <p class="section-body" style="max-width:620px;">SENAI built the world's first purpose-built platform for Online Video Intelligence. OVINT is a term and methodology the company created. Where traditional OSINT treats video as a secondary artifact, OVINT treats it as the primary intelligence signal.</p>
+    <div class="solution-grid">
+      <div class="sol-card">
+        <span class="sol-icon">&#128065;</span>
+        <h3>Computer Vision at Scale</h3>
+        <p>Automated detection of actors, objects, weapons, vehicles, and environmental signals across thousands of simultaneous video streams. Real-time output, not retroactive analysis.</p>
+      </div>
+      <div class="sol-card">
+        <span class="sol-icon">&#127897;</span>
+        <h3>Audio Intelligence</h3>
+        <p>Multilingual transcription, speaker identification, sentiment analysis, and acoustic signal detection, including coded language, commands, and threat indicators embedded in audio.</p>
+      </div>
+      <div class="sol-card">
+        <span class="sol-icon">&#128205;</span>
+        <h3>Geospatial Inference</h3>
+        <p>Geo-specific intelligence triangulated from video metadata, visual landmarks, environmental cues, and cross-referenced open-source data, without access to classified sensors.</p>
+      </div>
+      <div class="sol-card">
+        <span class="sol-icon">&#129504;</span>
+        <h3>Language Processing</h3>
+        <p>Narrative tracking, coordinated account detection, disinformation pattern recognition, and influence operation mapping across platforms and languages in real time.</p>
+      </div>
+      <div class="sol-card">
+        <span class="sol-icon">&#9889;</span>
+        <h3>Real-Time Situational Awareness</h3>
+        <p>SENAI delivers a live operational picture. Intelligence teams receive structured, actionable output as events develop, not after retrospective review cycles conclude.</p>
+      </div>
+      <div class="sol-card">
+        <span class="sol-icon">&#128274;</span>
+        <h3>Evidence Preservation</h3>
+        <p>Critical video evidence is captured and preserved before removal from platforms. SENAI has documented cases where this prevented permanent evidence loss during active operations.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPLOYMENTS -->
+<section class="section-alt">
+  <div class="container">
+    <div class="eyebrow">Operational Record</div>
+    <h2 class="section-heading">Already Deployed.<br>Already Profitable.</h2>
+    <p class="section-body" style="max-width:620px;">SENAI spent its first year operating in live government environments across Europe, Asia, and the Middle East before its public launch. These are anonymized accounts of documented operational deployments.</p>
+    <div class="deploy-grid">
+      <div class="deploy-card">
+        <div class="deploy-tag">European Government // Civil Unrest</div>
+        <h3>Live Video Mapping During Large-Scale Urban Violence</h3>
+        <p>During a major outbreak of violence in a European capital, SENAI provided a live operational picture to a government authority. The platform tracked key actors, mapped the geographic spread of incidents, and monitored shifting crowd dynamics in real time, giving decision-makers verified situational awareness before official reporting could confirm what was unfolding on the ground.</p>
+        <div class="deploy-outcome">Outcome: Verified evidence preserved before platform removal. Decision-makers briefed with geo-specific intelligence within minutes of events unfolding.</div>
+      </div>
+      <div class="deploy-card">
+        <div class="deploy-tag">Intelligence Agency // Influence Operations</div>
+        <h3>Coordinated Video Campaign Linked to State-Sponsored Influence Activity</h3>
+        <p>SENAI analyzed a coordinated online video campaign suspected of originating from a state-linked actor. The platform flagged manipulated and AI-generated clips, identified cross-platform distribution patterns, and uncovered coordinated account behavior, enabling attribution before the campaign reached critical mass in target populations.</p>
+        <div class="deploy-outcome">Outcome: Campaign attributed, distribution network mapped, and synthetic video documented prior to achieving viral spread.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF -->
+<section>
+  <div class="container">
+    <div class="eyebrow">From the Field</div>
+    <h2 class="section-heading">Those Building OVINT.<br>In Their Own Words.</h2>
+    <div class="quotes-grid">
+      <div class="quote-card">
+        <div class="q-mark">"</div>
+        <div class="q-text">Video has become the primary signal shaping narratives, influence, and security outcomes. SENAI was built to support decision-makers protecting the West against this new level of influence. As misinformation spreads at scale, SENAI helps intelligence and law enforcement agencies intervene earlier, before false narratives harden into public belief or drive real-world consequences.</div>
+        <div class="q-author">
+          <div class="q-avatar">DA</div>
+          <div>
+            <div class="q-name">David Allouche-Levinsky</div>
+            <div class="q-title">Co-Founder and CEO, SENAI</div>
+          </div>
+        </div>
+      </div>
+      <div class="quote-card">
+        <div class="q-mark">"</div>
+        <div class="q-text">What impressed us about SENAI was the team's deep intelligence background and its execution discipline. This is a company that moved from concept to operational government deployment at a speed we rarely see at the seed stage.</div>
+        <div class="q-author">
+          <div class="q-avatar">EL</div>
+          <div>
+            <div class="q-name">Emma Lipski</div>
+            <div class="q-title">Partner, 10D Ventures (Lead Investor, $6.2M Seed Round)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REPORT DOWNLOAD -->
+<section class="section-alt" id="field-report">
+  <div class="container">
+    <div class="eyebrow">The OVINT Field Report 2026</div>
+    <h2 class="section-heading">What Is Inside the Briefing</h2>
+    <p class="section-body" style="max-width:620px;">A 10 to 15 page intelligence briefing on how government agencies are turning open-source video into real-time, geo-specific threat intelligence. Operational knowledge. Not a marketing document.</p>
+    <div class="report-layout">
+      <div class="report-items">
+        <div class="report-item">
+          <div class="r-num">01</div>
+          <div class="r-content">
+            <h4>The Case for OVINT as a Core Intelligence Discipline</h4>
+            <p>Why video has become the primary intelligence signal, and why traditional OSINT frameworks are structurally unable to capture it at scale.</p>
+          </div>
+        </div>
+        <div class="report-item">
+          <div class="r-num">02</div>
+          <div class="r-content">
+            <h4>How Real Agencies Are Using It in Live Operations</h4>
+            <p>Anonymized operational frameworks from live deployments with government agencies across Europe, Asia, and the Middle East.</p>
+          </div>
+        </div>
+        <div class="report-item">
+          <div class="r-num">03</div>
+          <div class="r-content">
+            <h4>The AI-Generated Video Threat</h4>
+            <p>Data on synthetic video proliferation, documented influence operation tactics, and the detection methodologies SENAI has developed through operational field work.</p>
+          </div>
+        </div>
+        <div class="report-item">
+          <div class="r-num">04</div>
+          <div class="r-content">
+            <h4>Geospatial Intelligence from Open-Source Video</h4>
+            <p>How SENAI's platform extracts geo-specific intelligence from publicly available video without classified data access or proprietary sensors.</p>
+          </div>
+        </div>
+        <div class="report-item">
+          <div class="r-num">05</div>
+          <div class="r-content">
+            <h4>A Framework for Evaluating OVINT Readiness</h4>
+            <p>A structured self-assessment tool for intelligence and security teams evaluating their current video intelligence posture and identifying gaps.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="report-form-sticky">
+        <div class="form-card">
+          <div class="form-eyebrow">Free Briefing // Immediate Delivery</div>
+          <div class="form-title">The OVINT Field Report 2026</div>
+          <div class="form-sub">Enter your details. The report will be delivered immediately to your inbox.</div>
+          <form onsubmit="return false;" style="margin-top:18px;">
+            <div class="form-field">
+              <input type="text" class="form-input" placeholder="First and Last Name" autocomplete="name">
+            </div>
+            <div class="form-field">
+              <input type="email" class="form-input" placeholder="Work Email Address" autocomplete="email">
+            </div>
+            <div class="form-field">
+              <input type="text" class="form-input" placeholder="Organization / Agency" autocomplete="organization">
+            </div>
+            <div class="form-field">
+              <input type="text" class="form-input" placeholder="Your Role / Title">
+            </div>
+            <button type="submit" class="form-btn">Send Me the Field Report</button>
+            <p class="form-disclaimer">By submitting your information, you agree to receive communications from SENAI. We respect your privacy and will never share your data with third parties.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AUTHORITY -->
+<section>
+  <div class="container">
+    <div class="eyebrow">The Team Behind OVINT</div>
+    <h2 class="section-heading">Built by Intelligence Professionals.<br>Not Just AI Engineers.</h2>
+    <div class="authority-layout">
+      <div>
+        <div class="auth-image-wrap">
+          <img src="https://mma.prnewswire.com/media/2876837/SENAI_Team.jpg" alt="SENAI Leadership Team" loading="lazy">
+        </div>
+        <div class="auth-name-block">
+          <div class="auth-name">David Allouche-Levinsky</div>
+          <div class="auth-role">Co-Founder and CEO, SENAI</div>
+          <div class="auth-bio">Alongside CTO Thomas Pariente and CRO Michel Berdah, David leads the team that coined the OVINT discipline and built the world's first purpose-built platform for online video intelligence. The company was profitable on government contracts before its public launch.</div>
+        </div>
+      </div>
+      <div class="cred-list">
+        <div class="cred-row">
+          <div class="cred-icon">&#127963;</div>
+          <div>
+            <h4>Built on Intelligence Domain Expertise</h4>
+            <p>SENAI's founding team brings deep backgrounds from intelligence and national security environments. The platform was not designed by generalist AI engineers. It was built by people who understand how intelligence is consumed, validated, and acted on in operational conditions.</p>
+          </div>
+        </div>
+        <div class="cred-row">
+          <div class="cred-icon">&#9989;</div>
+          <div>
+            <h4>Profitable Before the Seed Round</h4>
+            <p>SENAI raised $6.2 million in seed funding from 10D Ventures, FS Ventures, 1948 Ventures, and strategic investor Jonathan Kolber. The company was already profitable on government contracts at the time of the announcement, a distinction the CEO noted publicly.</p>
+          </div>
+        </div>
+        <div class="cred-row">
+          <div class="cred-icon">&#127758;</div>
+          <div>
+            <h4>Active Government Deployments Across Three Continents</h4>
+            <p>SENAI's platform has operated in live government environments across Europe, Asia, and the Middle East. These are contracted, operational deployments producing real intelligence output for active security operations, not pilot programs.</p>
+          </div>
+        </div>
+        <div class="cred-row">
+          <div class="cred-icon">&#127963;</div>
+          <div>
+            <h4>Washington, D.C. Presence. Global Operations.</h4>
+            <p>Headquartered in Washington, D.C., SENAI is positioned at the center of Western government and intelligence procurement, with active relationships across the intelligence and law enforcement community and an expanding U.S. enterprise offering launching in 2026.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <div class="container--narrow">
+    <div class="eyebrow" style="text-align:center;">Before You Evaluate Any Solution</div>
+    <h2>Read the Report That<br>Defines the Discipline</h2>
+    <p class="lead">The OVINT Field Report 2026 is the only briefing explaining how governments are operationalizing online video intelligence today. Free. Immediate. It may change how you think about the intelligence function entirely.</p>
+    <form onsubmit="return false;">
+      <div class="cta-row">
+        <input type="email" class="cta-input" placeholder="Your work email address" autocomplete="email">
+        <button type="submit" class="cta-submit">Send Me the Field Report</button>
+      </div>
+      <p class="cta-note">By submitting, you agree to receive communications from SENAI. Your data will never be shared with third parties.</p>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <p style="margin-bottom:7px;">
+      <a href="https://senai.io" target="_blank" rel="noopener">senai.io</a>
+      &nbsp;&middot;&nbsp;
+      Washington, D.C.
+      &nbsp;&middot;&nbsp;
+      <a href="mailto:info@senai.io">info@senai.io</a>
+    </p>
+    <p>2026 SENAI. All rights reserved. OVINT is a discipline and trademark of SENAI.</p>
+  </div>
+</footer>
+
+</body>
+</html>
